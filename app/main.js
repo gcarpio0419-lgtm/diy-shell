@@ -6,7 +6,11 @@ const rl = readline.createInterface({
 });
 
 // Uncomment this block to pass the first stage
-rl.question("$ ", (answer) => {
-    console.error(`${answer}: command not found`);
-    rl.close();
-});
+function shellLoop() {
+  rl.question("$ ", (answer) => {
+      console.error(`${answer}: command not found`);
+      rl.close();
+      shellLoop();
+    });
+}
+shellLoop();
